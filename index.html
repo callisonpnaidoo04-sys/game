@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Catch My Heart, Kavy 💖</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: linear-gradient(to bottom right, #ff9ecf, #ff6fb5);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 15px;
+        font-size: 28px;
+    }
+
+    #score, #timer {
+        font-size: 20px;
+        margin: 5px;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 40px;
+        cursor: pointer;
+        animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.5); }
+        to { transform: scale(1); }
+    }
+
+    #gameOver {
+        display: none;
+        font-size: 26px;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: white;
+        color: #ff4da6;
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Catch My Heart, Kavy 💕</h1>
+<div id="score">Score: 0</div>
+<div id="timer">Time: 30</div>
+<div id="gameOver"></div>
+
+<script>
+let score = 0;
+let timeLeft = 30;
+let gameInterval;
+let heartInterval;
+
+function startGame() {
+    score = 0;
+    timeLeft = 30;
+    document.getElementById("score").innerText = "Score: " + score;
+    document.getElementById("timer").innerText = "Time: " + timeLeft;
+    document.getElementById("gameOver").style.display = "none";
+    document.getElementById("gameOver").innerHTML = "";
+
+    gameInterval = setInterval(updateTimer, 1000);
+    heartInterval = setInterval(createHeart, 700);
+}
+
+function updateTimer() {
+    timeLeft--;
+    document.getElementById("timer").innerText = "Time: " + timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(gameInterval);
+        clearInterval(heartInterval);
+        endGame();
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "💖";
+
+    heart.style.left = Math.random() * (window.innerWidth - 40) + "px";
+    heart.style.top = Math.random() * (window.innerHeight - 40) + "px";
+
+    heart.onclick = function() {
+        score++;
+        document.getElementById("score").innerText = "Score: " + score;
+        heart.remove();
+    };
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 1000);
+}
+
+function endGame() {
+    document.querySelectorAll(".heart").forEach(h => h.remove());
+
+    const message = document.getElementById("gameOver");
+    message.style.display = "block";
+
+    if (score >= 25) {
+        message.innerHTML = `Kavy… you caught ${score} hearts 💕<br><br>High score unlocked 🔓<br>You officially own my heart.`;
+    } else if (score >= 15) {
+        message.innerHTML = `Kavy, you caught ${score} hearts 💖<br>You're kinda amazing, you know that?`;
+    } else {
+        message.innerHTML = `Kavy, you caught ${score} hearts 💗<br>But you'll always have mine anyway.`;
+    }
+
+    const restartBtn = document.createElement("button");
+    restartBtn.innerText = "Play Again 💞";
+    restartBtn.onclick = startGame;
+
+    message.appendChild(document.createElement("br"));
+    message.appendChild(restartBtn);
+}
+
+startGame();
+</script>
+
+</body>
+</html>
+
